@@ -1,149 +1,66 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpendWise Dashboard</title>
+
+    <title>SpendWise - Budget Tracker</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="dashboard">
+    <header>
+        <h1>SpendWise</h1>
+        <p>Your Personal Budget Tracker</p>
+    </header>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h2 class="logo">SpendWise</h2>
+    <main class="container">
 
-            <p class="menu-title">MAIN MENU</p>
+        <section class="welcome-section">
+            <h2>Welcome to SpendWise!</h2>
+            <p>Manage your budget, track your expenses, and stay financially organized.</p>
+        </section>
 
-            <nav class="navigation">
-                <a href="#" class="active">⌂ Dashboard</a>
-                <a href="#">↗ Transactions</a>
-                <a href="#">▤ Budgets</a>
-                <a href="#">◷ Reports</a>
-                <a href="#">⚙ Settings</a>
-            </nav>
-        </aside>
+        <section class="budget-section">
+            <h2>Budget Management</h2>
 
-        <!-- Main Content -->
-        <main class="main-content">
+            <div class="budget-card">
+                <h3>Monthly Budget</h3>
+                <p>Enter your budget through the JavaScript prompt.</p>
+            </div>
 
-            <!-- Header -->
-            <header class="header">
-                <div>
-                    <p>Welcome back!</p>
-                    <h1>Financial Overview</h1>
-                </div>
+            <div class="budget-card">
+                <h3>Expense Tracking</h3>
+                <p>Enter your expense name and amount through the JavaScript prompt.</p>
+            </div>
 
-                <div class="profile">
-                    <div class="avatar">GA</div>
-                    <div>
-                        <strong>Gabriel</strong>
-                        <p>Personal Account</p>
-                    </div>
-                </div>
-            </header>
+            <div class="budget-card">
+                <h3>Remaining Balance</h3>
+                <p>Your remaining balance will be calculated using JavaScript.</p>
+            </div>
+        </section>
 
-            <!-- Monthly Overview -->
-            <section class="overview">
-                <div>
-                    <p class="section-label">YOUR FINANCES</p>
-                    <h2>Monthly Spending</h2>
-                    <p>Here is a summary of your financial activities.</p>
-                </div>
+        <section class="instructions">
+            <h2>How to Use SpendWise</h2>
+            <ol>
+                <li>Open the application.</li>
+                <li>Enter your monthly budget when prompted.</li>
+                <li>Enter your expense name.</li>
+                <li>Enter your expense amount.</li>
+                <li>Open the browser console to view your budget report.</li>
+            </ol>
+        </section>
 
-                <span class="month">November 2026</span>
-            </section>
+    </main>
 
-            <!-- Summary Cards -->
-            <section class="summary-grid">
+    <footer>
+        <p>&copy; 2026 SpendWise Budget Tracker. All Rights Reserved.</p>
+    </footer>
 
-                <article class="summary-card">
-                    <p>Total Budget</p>
-                    <h2>KSh 80,000</h2>
-                    <p>Monthly planned budget</p>
-                </article>
-
-                <article class="summary-card">
-                    <p>Total Expenses</p>
-                    <h2>KSh 42,500</h2>
-                    <p>Money spent this month</p>
-                </article>
-
-                <article class="summary-card">
-                    <p>Remaining Balance</p>
-                    <h2>KSh 37,500</h2>
-                    <p>Available balance</p>
-                </article>
-
-            </section>
-
-            <!-- Spending Categories -->
-            <section class="categories-section">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>Spending Categories</h2>
-                        <p>Track where your money goes.</p>
-                    </div>
-                </div>
-
-                <div class="categories">
-
-                    <article class="category-card" tabindex="0">
-                        <span>🍲 Monthly</span>
-                        <h3>Food</h3>
-                        <h2>KSh 8,500</h2>
-                        <p>Groceries and meals</p>
-                    </article>
-
-                    <article class="category-card" tabindex="0">
-                        <span>🚌 Monthly</span>
-                        <h3>Transport</h3>
-                        <h2>KSh 4,000</h2>
-                        <p>Bus fare and fuel</p>
-                    </article>
-
-                    <article class="category-card" tabindex="0">
-                        <span>🏠 Monthly</span>
-                        <h3>Rent</h3>
-                        <h2>KSh 15,000</h2>
-                        <p>Monthly house rent</p>
-                    </article>
-
-                    <article class="category-card" tabindex="0">
-                        <span>🎬 Monthly</span>
-                        <h3>Entertainment</h3>
-                        <h2>KSh 3,500</h2>
-                        <p>Movies and leisure</p>
-                    </article>
-
-                    <article class="category-card" tabindex="0">
-                        <span>💰 Monthly</span>
-                        <h3>Savings</h3>
-                        <h2>KSh 7,000</h2>
-                        <p>Money saved this month</p>
-                    </article>
-
-                    <article class="category-card" tabindex="0">
-                        <span>💡 Monthly</span>
-                        <h3>Utilities</h3>
-                        <h2>KSh 4,500</h2>
-                        <p>Water and electricity</p>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="footer">
-                <p>© 2026 SpendWise. Manage your money wisely.</p>
-            </footer>
-
-        </main>
-    </div>
+    <script src="script.js"></script>
 
 </body>
 </html>
