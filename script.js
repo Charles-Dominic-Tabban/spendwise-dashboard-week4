@@ -1,97 +1,147 @@
- 
+
 // ============================================
 // SpendWise Budget Tracker
-// Week 6: JavaScript Foundation
+// Week 6: Interactive JavaScript Application
 // ============================================
 
-
-// 1. VARIABLES AND DATA TYPES
-
+// 1. VARIABLES AND DATA
 const appName = "SpendWise";
 
 let monthlyBudget = 0;
-let expenseName = "";
-let expenseAmount = 0;
-let totalExpenses = 0;
-let remainingBalance = 0;
+let expenses = [];
 
-let budgetExceeded = false;
+// 2. SELECT HTML ELEMENTS
+const budgetForm = document.getElementById("budgetForm");
+const expenseForm = document.getElementById("expenseForm");
 
+const budgetInput = document.getElementById("monthlyBudget");
+const expenseNameInput = document.getElementById("expenseName");
+const expenseAmountInput = document.getElementById("expenseAmount");
 
-// 2. WELCOME MESSAGE
+const budgetDisplay = document.getElementById("budgetDisplay");
+const expensesDisplay = document.getElementById("expensesDisplay");
+const balanceDisplay = document.getElementById("balanceDisplay");
+const budgetStatus = document.getElementById("budgetStatus");
+const expenseList = document.getElementById("expenseList");
 
-console.log("================================");
-console.log("Welcome to " + appName);
-console.log("Your Personal Budget Tracker");
-console.log("================================");
+// 3. CALCULATE TOTAL EXPENSES USING A LOOP
+function calculateTotalExpenses() {
+    let total = 0;
 
+    for (let expense of expenses) {
+        total += expense.amount;
+    }
 
-// 3. COLLECT USER INPUT
-
-monthlyBudget = Number(prompt("Enter your monthly budget (KSh):"));
-
-expenseName = prompt("Enter your expense name:");
-
-expenseAmount = Number(prompt("Enter the expense amount (KSh):"));
-
-
-// 4. FUNCTION TO CALCULATE TOTAL EXPENSES
-
-function calculateTotalExpenses(amount) {
-    return amount;
+    return total;
 }
 
-
-// 5. FUNCTION TO CALCULATE REMAINING BALANCE
-
-function calculateBalance(budget, expenses) {
-    return budget - expenses;
+// 4. CALCULATE REMAINING BALANCE
+function calculateBalance() {
+    return monthlyBudget - calculateTotalExpenses();
 }
 
+// 5. UPDATE THE DASHBOARD
+function updateDashboard() {
+    const totalExpenses = calculateTotalExpenses();
+    const remainingBalance = calculateBalance();
 
-// 6. PERFORM BUDGET CALCULATIONS
+    budgetDisplay.textContent =
+        "KSh " + monthlyBudget.toLocaleString();
 
-totalExpenses = calculateTotalExpenses(expenseAmount);
+    expensesDisplay.textContent =
+        "KSh " + totalExpenses.toLocaleString();
 
-remainingBalance = calculateBalance(
-    monthlyBudget,
-    totalExpenses
-);
+    balanceDisplay.textContent =
+        "KSh " + remainingBalance.toLocaleString();
 
+    // Decision making using conditionals
+    if (totalExpenses > monthlyBudget) {
+        budgetStatus.textContent =
+            "Warning! You have exceeded your budget.";
+    } else if (totalExpenses === monthlyBudget) {
+        budgetStatus.textContent =
+            "You have used your entire budget.";
+    } else {
+        budgetStatus.textContent =
+            "Great! You are within your budget.";
+    }
 
-// 7. CHECK BUDGET STATUS
+    // Display all expenses using a loop
+    expenseList.textContent = "";
 
-budgetExceeded = totalExpenses > monthlyBudget;
+    if (expenses.length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "No expenses added yet.";
+        expenseList.appendChild(item);
+    } else {
+        for (let expense of expenses) {
+            const item = document.createElement("li");
 
+            item.textContent =
+                expense.name + ": KSh " +
+                expense.amount.toLocaleString();
 
-// 8. DISPLAY RESULTS IN THE CONSOLE
-
-console.log(" ");
-console.log("========== SPENDWISE BUDGET REPORT ==========");
-
-console.log("Application Name:", appName);
-
-console.log("Monthly Budget: KSh", monthlyBudget);
-
-console.log("Expense Name:", expenseName);
-
-console.log("Expense Amount: KSh", expenseAmount);
-
-console.log("Total Expenses: KSh", totalExpenses);
-
-console.log("Remaining Balance: KSh", remainingBalance);
-
-
-// 9. DISPLAY BUDGET STATUS
-
-if (budgetExceeded) {
-    console.log("Budget Status: You have exceeded your budget!");
-} else {
-    console.log("Budget Status: You are within your budget.");
+            expenseList.appendChild(item);
+        }
+    }
 }
 
-console.log("=============================================");
-console.log("Thank you for using SpendWise!");
+// 6. HANDLE BUDGET FORM SUBMISSION
+budgetForm.addEventListener("submit", function(event) {
+    event.preventDefault();
 
+    const enteredBudget = Number(budgetInput.value);
 
-// END OF SPENDWISE JAVASCRIPT FOUNDATION
+    if (!Number.isFinite(enteredBudget) || enteredBudget <= 0) {
+        alert("Please enter a valid budget greater than zero.");
+        return;
+    }
+
+    monthlyBudget = enteredBudget;
+
+    updateDashboard();
+
+    alert("Your monthly budget has been saved!");
+});
+
+// 7. HANDLE EXPENSE FORM SUBMISSION
+expenseForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const expenseName = expenseNameInput.value.trim();
+    const expenseAmount = Number(expenseAmountInput.value);
+
+    if (monthlyBudget <= 0) {
+        alert("Please set your monthly budget first.");
+        return;
+    }
+
+    if (expenseName === "") {
+        alert("Please enter an expense name.");
+        return;
+    }
+
+    if (!Number.isFinite(expenseAmount) || expenseAmount <= 0) {
+        alert("Please enter a valid expense amount.");
+        return;
+    }
+
+    // Store expense in the array
+    expenses.push({
+        name: expenseName,
+        amount: expenseAmount
+    });
+
+    // Update webpage
+    updateDashboard();
+
+    // Clear form fields
+    expenseNameInput.value = "";
+    expenseAmountInput.value = "";
+
+    alert("Expense added successfully!");
+});
+
+// 8. WELCOME MESSAGE
+console.log("Welcome to " + appName + "!");
+console.log("Your interactive budget tracker is ready.");

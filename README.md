@@ -1,13 +1,48 @@
-
-# SpendWise Budget Tracker
+ # SpendWise Budget Tracker
 
 ## Project Description
 
-SpendWise is a simple Budget Tracker application developed using HTML, CSS, and JavaScript.
+SpendWise is a simple budget tracking application built using HTML, CSS, and JavaScript. It helps users manage their monthly budget, record expenses, calculate total spending, and monitor their remaining balance.
 
-The application helps users manage their monthly budgets, record expenses, calculate total spending, and determine their remaining balance.
+## Week 6 Improvements
 
-The main goal of this project is to use JavaScript to make the SpendWise application process budgeting information.
+This week, I improved SpendWise by adding JavaScript functionality to make the application interactive.
+
+The improvements include:
+- Setting a monthly budget.
+- Adding multiple expenses.
+- Calculating total expenses automatically.
+- Displaying the remaining balance.
+- Showing a warning when expenses exceed the budget.
+- Updating dashboard information directly on the webpage.
+
+## JavaScript Concepts Used
+
+### 1. Conditional Statements
+
+I used `if`, `else if`, and `else` statements to check whether the user's expenses are within the monthly budget or have exceeded it.
+
+### 2. Arrays
+
+I used an array called `expenses` to store multiple expense records. Each record contains an expense name and amount.
+
+### 3. Loops
+
+I used `for...of` loops to calculate total expenses and display all recorded expenses.
+
+### 4. DOM Manipulation
+
+I used `document.getElementById()` to select HTML elements and `textContent` to update dashboard information dynamically.
+
+### 5. Event Handling
+
+I used `addEventListener()` to respond to budget and expense form submissions. I also used `preventDefault()` to prevent the page from refreshing when forms are submitted.
+
+## Challenges and Solutions
+
+One challenge was that the initial application displayed information mainly through browser prompts and the console.
+
+I improved this by adding HTML forms and connecting them to JavaScript. This allowed users to enter information directly on the webpage and see updated results on the dashboard.
 
 ## Technologies Used
 
@@ -15,104 +50,13 @@ The main goal of this project is to use JavaScript to make the SpendWise applica
 - CSS3
 - JavaScript
 
-## JavaScript Concepts Implemented
+## Project Files
 
-### 1. Variables
-
-Variables are used to store important information such as:
-
-- Application name
-- Monthly budget
-- Expense name
-- Expense amount
-- Total expenses
-- Remaining balance
-
-Example:
-
-```javascript
-const appName = "SpendWise";
-let monthlyBudget = 50000;
-let expenseAmount = 15000;
-```
-
-### 2. Data Types
-
-The project uses different JavaScript data types:
-
-- Strings: Store text such as expense names.
-- Numbers: Store budget and expense amounts.
-- Booleans: Check whether the budget has been exceeded.
-
-### 3. User Input
-
-The application uses the JavaScript `prompt()` function to collect information from users.
-
-Users are asked to enter:
-
-- Their monthly budget.
-- Their expense name.
-- Their expense amount.
-
-The `Number()` function converts numerical input into numbers for calculations.
-
-### 4. Budget Calculations
-
-JavaScript performs calculations to determine the remaining balance.
-
-Formula:
-
-Remaining Balance = Monthly Budget - Total Expenses
-
-Example:
-
-50,000 - 15,000 = 35,000
-
-### 5. Functions
-
-Functions help organize the JavaScript code and make calculations reusable.
-
-The project includes:
-
-- `calculateTotalExpenses()` – Calculates the total expense amount.
-- `calculateBalance()` – Calculates the remaining budget after expenses.
-
-### 6. Displaying Results
-
-The application uses `console.log()` to display budgeting information in the browser console.
-
-The results include:
-
-- Monthly budget
-- Expense name
-- Expense amount
-- Total expenses
-- Remaining balance
-- Budget status
-
-## How to Run the Project
-
-1. Download or clone this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in a web browser.
-4. Enter your monthly budget when prompted.
-5. Enter your expense name.
-6. Enter your expense amount.
-7. Open the browser console using F12 to view the results.
-
-## Project Structure
-
-```text
-spendwise-dashboard-week4/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
-```
+- `index.html` – Provides the webpage structure.
+- `style.css` – Provides the application styling.
+- `script.js` – Handles calculations, expense records, and user interactions.
+- `README.md` – Provides project information and documentation.
 
 ## Conclusion
 
-This project demonstrates how JavaScript can be used to process budgeting information.
-
-Through variables, data types, user input, calculations, and reusable functions, SpendWise provides a foundation for building a more interactive Budget Tracker application.
+Through this project, I practised JavaScript conditionals, arrays, loops, functions, DOM manipulation, and event handling. SpendWise is now more interactive and helps users monitor their spending and manage their monthly budgets.
