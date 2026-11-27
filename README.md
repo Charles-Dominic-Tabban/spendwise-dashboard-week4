@@ -1,4 +1,4 @@
- # SpendWise Budget Tracker
+  # SpendWise Budget Tracker
 
 ## Project Description
 
@@ -38,17 +38,13 @@ I used `document.getElementById()` to select HTML elements and `textContent` to 
 
 I used `addEventListener()` to respond to budget and expense form submissions. I also used `preventDefault()` to prevent the page from refreshing when forms are submitted.
 
-## Challenges and Solutions
-
-One challenge was that the initial application displayed information mainly through browser prompts and the console.
-
-I improved this by adding HTML forms and connecting them to JavaScript. This allowed users to enter information directly on the webpage and see updated results on the dashboard.
-
 ## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
+- Git and GitHub
+- Netlify
 
 ## Project Files
 
@@ -57,6 +53,45 @@ I improved this by adding HTML forms and connecting them to JavaScript. This all
 - `script.js` – Handles calculations, expense records, and user interactions.
 - `README.md` – Provides project information and documentation.
 
+## GitHub Repository Information
+
+**Repository Name:** spendwise-dashboard-week4
+
+**GitHub Repository:** https://github.com/Charles-Dominic-Tabban/spendwise-dashboard-week4
+
+## Live Netlify Website URL
+
+https://spendwise-dashboard-week4-4shq.netlify.app/
+
+## Deployment Process Summary
+
+I deployed my SpendWise project using Netlify.
+
+The deployment process involved:
+
+1. Preparing the project files in VS Code.
+2. Pushing the project files to GitHub.
+3. Connecting my GitHub repository to Netlify.
+4. Selecting the `main` branch.
+5. Leaving the build command blank because the project uses HTML, CSS, and JavaScript.
+6. Setting the publish directory to the project root.
+7. Deploying the website through Netlify.
+
+## Challenges Encountered During Deployment
+
+One challenge was that Node.js and the `npx` command were not available on my computer. I solved this by using the Netlify website to connect my GitHub repository and deploy the project without using the command line.
+
+## Lessons Learned
+
+Through this project, I learned how to:
+
+- Build a simple interactive website using HTML, CSS, and JavaScript.
+- Use JavaScript arrays, loops, functions, and conditional statements.
+- Manipulate HTML elements using the DOM.
+- Use Git and GitHub to manage and store project files.
+- Deploy a website using Netlify.
+- Understand how GitHub and Netlify can work together to publish websites.
+
 ## Conclusion
 
-Through this project, I practised JavaScript conditionals, arrays, loops, functions, DOM manipulation, and event handling. SpendWise is now more interactive and helps users monitor their spending and manage their monthly budgets.
+Through this project, I practised JavaScript conditionals, arrays, loops, functions, DOM manipulation, and event handling. I also gained experience publishing a website online using GitHub and Netlify. SpendWise is now more interactive and helps users monitor their spending and manage their monthly budgets.
